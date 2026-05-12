@@ -20,6 +20,7 @@ lerna-debug.log*
 allure-results
 example.*
 *.log
+.vscode
 
 
 # Diagnostic reports (https://nodejs.org/api/report.html)
