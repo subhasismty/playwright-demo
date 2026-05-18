@@ -16,13 +16,19 @@ test.describe("CURA Healthcare Service", async () => {
     await expect(
       page.getByRole("heading", { name: "Make Appointment" }),
     ).toBeVisible();
+    
   });
 
   test("Unsuccessful login with invalid credentials", async ({ page }) => {
     await page.getByLabel("Username").fill("ljkkkkvj");
     await page.getByLabel("Password").fill("cvkvkcjj");
     await page.getByRole("button", { name: "Login" }).click();
-    // await page.getByText('Login failed! Please ensure').click();
+    // 😊😊😊😊😊await page.getByText('Login failed! Please ensure').click();
     await expect(page.getByText("Login failed! Please ensure")).toBeVisible();
+  });
+
+  test("Unsuccessful login with empty credentials", async ({ page }) => {
+    await expect(page.getByRole("heading", { name: "We Care About Your Health" })).toBeVisible();
+    await page.getByRole("link", { name: "Make Appointment" }).click();
   });
 });
